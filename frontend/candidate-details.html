@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Details</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/ats.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>ATS System</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+
+<a href="jobs.html">💼 Jobs</a>
+
+<a href="upload.html">📄 Upload Resume</a>
+
+<a href="candidates.html" class="active">
+
+👥 Candidates
+
+</a>
+
+<a href="#" id="logoutBtn">
+
+🚪 Logout
+
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Candidate Details</h1>
+
+</div>
+
+<div id="candidateCard"></div>
+
+<div class="card">
+
+<h2>📄 Resume Preview</h2>
+
+<div
+id="resumePreview"
+class="resume-preview">
+
+</div>
+
+<button
+id="toggleResume"
+class="btn">
+
+Read More
+
+</button>
+
+<br><br>
+
+<button
+id="downloadResume"
+class="btn">
+
+⬇ Download Original Resume
+
+</button>
+
+</div>
+
+</div>
+
+<script src="js/api.js"></script>
+
+<script src="js/candidate-details.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Jobs Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/jobs.css">
+
+</head>
+
+<body>
+
+<!-- ===================================
+Sidebar
+=================================== -->
+
+<div class="sidebar">
+
+    <h2>🤖 ATS System</h2>
+
+    <a href="dashboard.html">
+        🏠 Dashboard
+    </a>
+
+    <a href="jobs.html" class="active">
+        💼 Jobs
+    </a>
+
+    <a href="upload.html">
+        📄 Upload Resume
+    </a>
+
+    <a href="candidates.html">
+        👥 Candidates
+    </a>
+
+    <a href="#" id="logoutBtn">
+        🚪 Logout
+    </a>
+
+</div>
+
+<!-- ===================================
+Main
+=================================== -->
+
+<div class="main">
+
+    <!-- ========================= -->
+    <!-- Top Bar -->
+    <!-- ========================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>Jobs Management</h1>
+
+            <p style="color:#64748b;margin-top:5px;">
+
+                Create and manage all recruitment positions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Statistics -->
+    <!-- ========================= -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>💼 Total Jobs</h3>
+
+            <h1 id="totalJobs">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>🏢 Companies</h3>
+
+            <h1 id="totalCompanies">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>📝 Skills Listed</h3>
+
+            <h1 id="totalSkills">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>📈 Active Jobs</h3>
+
+            <h1 id="activeJobs">0</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Create Job -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <h2>
+
+            ➕ Create New Job
+
+        </h2>
+
+        <form id="jobForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Job Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Machine Learning Engineer"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Company</label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Google"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Experience</label>
+
+                    <input
+                        type="text"
+                        id="experience"
+                        placeholder="2+ Years"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Education</label>
+
+                    <input
+                        type="text"
+                        id="education"
+                        placeholder="Bachelor's Degree">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Required Skills</label>
+
+                <input
+                    type="text"
+                    id="skills"
+                    placeholder="Python, SQL, Machine Learning, Docker">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Job Description</label>
+
+                <textarea
+                    id="description"
+                    rows="8"
+                    placeholder="Describe responsibilities, required skills and qualifications..."
+                    required></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn">
+
+                🚀 Create Job
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Jobs Table -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <div class="table-header">
+
+            <h2>
+
+                📋 Your Jobs
+
+            </h2>
+
+            <input
+                type="text"
+                id="jobSearch"
+                placeholder="🔍 Search Job">
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+            <table id="jobsTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Job Title</th>
+
+                        <th>Company</th>
+
+                        <th>Experience</th>
+
+                        <th>Education</th>
+
+                        <th width="180">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/jobs.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Screening System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+<!-- ===================================
+Sidebar
+=================================== -->
+
+<div class="sidebar">
+
+    <h2>🤖 ATS System</h2>
+
+    <a href="dashboard.html" class="active">
+        🏠 Dashboard
+    </a>
+
+    <a href="jobs.html">
+        💼 Jobs
+    </a>
+
+    <a href="upload.html">
+        📄 Upload Resume
+    </a>
+
+    <a href="candidates.html">
+        👥 Candidates
+    </a>
+
+    <a href="#" id="logoutBtn">
+        🚪 Logout
+    </a>
+
+</div>
+
+<!-- ===================================
+Main Content
+=================================== -->
+
+<div class="main">
+
+    <!-- Top Bar -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>Recruiter Dashboard</h1>
+
+            <p style="color:#64748b;margin-top:5px;">
+
+                Welcome back! Monitor your recruitment activity here.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                💼
+            </div>
+
+            <div>
+
+                <h3>Total Jobs</h3>
+
+                <h1 id="totalJobs">0</h1>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👥
+            </div>
+
+            <div>
+
+                <h3>Total Candidates</h3>
+
+                <h1 id="totalCandidates">0</h1>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📈
+            </div>
+
+            <div>
+
+                <h3>Average ATS</h3>
+
+                <h1 id="averageATS">0%</h1>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🏆
+            </div>
+
+            <div>
+
+                <h3>Highest ATS</h3>
+
+                <h1 id="highestATS">0%</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="card">
+
+        <h2>
+
+            ⚡ Quick Actions
+
+        </h2>
+
+        <div class="quick-actions">
+
+            <a href="jobs.html" class="btn">
+
+                ➕ Create Job
+
+            </a>
+
+            <a href="upload.html" class="btn">
+
+                📄 Upload Resume
+
+            </a>
+
+            <a href="candidates.html" class="btn">
+
+                👥 View Candidates
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- System Overview -->
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+
+            <h2>
+
+                📊 Recruitment Overview
+
+            </h2>
+
+            <p>
+
+                This dashboard gives recruiters a quick overview of the recruitment pipeline. You can monitor the number of jobs, uploaded resumes, ATS performance, and candidate rankings from one place.
+
+            </p>
+
+            <br>
+
+            <ul class="overview-list">
+
+                <li>✔ Create and manage job postings</li>
+
+                <li>✔ Upload resumes for ATS analysis</li>
+
+                <li>✔ Automatically rank candidates</li>
+
+                <li>✔ Review detailed ATS reports</li>
+
+                <li>✔ Download original resumes</li>
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>
+
+                🎯 Recruitment Tips
+
+            </h2>
+
+            <div class="tips">
+
+                <div class="tip">
+
+                    ⭐ Candidates scoring above 80% are strong matches.
+
+                </div>
+
+                <div class="tip">
+
+                    📄 Ensure job descriptions contain required technical skills.
+
+                </div>
+
+                <div class="tip">
+
+                    🔍 Review candidates with 60–80% scores before rejecting.
+
+                </div>
+
+                <div class="tip">
+
+                    📈 Regularly update job postings for better ATS accuracy.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

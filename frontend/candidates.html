@@ -1,0 +1,151 @@
+<div class="main">
+
+    <!-- ========================= -->
+    <!-- Top Bar -->
+    <!-- ========================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>Candidate Management</h1>
+
+            <p style="color:#666;margin-top:5px;">
+                Manage, search and evaluate all applicants
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Statistics -->
+    <!-- ========================= -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>👥 Total Candidates</h3>
+
+            <h1 id="totalCandidates">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>🟢 Excellent (80+)</h3>
+
+            <h1 id="excellentCount">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>🟠 Average (60-79)</h3>
+
+            <h1 id="averageCount">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>🔴 Needs Review</h3>
+
+            <h1 id="reviewCount">0</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Candidate Table Card -->
+    <!-- ========================= -->
+
+    <div class="card">
+
+        <!-- Search & Filters -->
+
+        <div class="table-header">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search candidate by name, email or job..."
+            >
+
+            <select id="jobFilter">
+
+                <option value="">📁 All Jobs</option>
+
+            </select>
+
+            <select id="recommendationFilter">
+
+                <option value="">🤖 Recommendation</option>
+
+                <option value="hire">Hire</option>
+
+                <option value="interview">Interview</option>
+
+                <option value="consider">Consider</option>
+
+                <option value="reject">Reject</option>
+
+            </select>
+
+            <select id="scoreFilter">
+
+                <option value="">📊 ATS Score</option>
+
+                <option value="80">80+ Excellent</option>
+
+                <option value="60">60-79 Average</option>
+
+                <option value="0">Below 60</option>
+
+            </select>
+
+        </div>
+
+        <hr style="margin:20px 0;">
+
+        <!-- Table -->
+
+        <div style="overflow-x:auto;">
+
+            <table id="candidateTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th width="70">Rank</th>
+
+                        <th>Candidate</th>
+
+                        <th>Email</th>
+
+                        <th>Job Title</th>
+
+                        <th width="120">ATS Score</th>
+
+                        <th width="170">Recommendation</th>
+
+                        <th width="180">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

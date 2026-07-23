@@ -63,15 +63,27 @@ class Job(Base):
 
     experience = Column(String(100))
 
-    owner_id = Column(Integer, ForeignKey("users.id"))
+    education = Column(String(150))
 
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    owner_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
+    )
 
-    owner = relationship("User", back_populates="jobs")
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+    owner = relationship(
+        "User",
+        back_populates="jobs",
+    )
 
     applications = relationship(
         "Application",
-        back_populates="job"
+        back_populates="job",
     )
 
 
@@ -82,17 +94,27 @@ class Job(Base):
 class Resume(Base):
     __tablename__ = "resumes"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, index=True)
 
-    candidate_name = Column(String(150))
+    candidate_name = Column(String(150), nullable=True)
 
-    email = Column(String(255))
+    email = Column(String(255), nullable=True)
 
-    phone = Column(String(100))
+    phone = Column(String(100), nullable=True)
 
-    file_name = Column(String(255))
+    file_name = Column(String(255), nullable=False)
 
-    extracted_text = Column(Text)
+    # Original extracted text
+    extracted_text = Column(Text, nullable=False)
+
+    # Cleaned text after preprocessing
+    cleaned_text = Column(Text)
+
+    # Comma separated skills
+    skills = Column(Text)
+
+    # Embedding vector (stored as text for now)
+    embedding = Column(Text)
 
     uploaded_at = Column(
         DateTime(timezone=True),
@@ -112,22 +134,24 @@ class Resume(Base):
 class Application(Base):
     __tablename__ = "applications"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, index=True)
 
     resume_id = Column(
         Integer,
-        ForeignKey("resumes.id")
+        ForeignKey("resumes.id"),
+        nullable=False
     )
 
     job_id = Column(
         Integer,
-        ForeignKey("jobs.id")
+        ForeignKey("jobs.id"),
+        nullable=False
     )
 
     status = Column(
-        String(50),
-        default="Pending"
-    )
+    String(50),
+    default="Pending Review"
+)
 
     applied_at = Column(
         DateTime(timezone=True),
@@ -148,7 +172,8 @@ class Application(Base):
         "ATSResult",
         back_populates="application",
         uselist=False,
-    )
+        cascade="all, delete-orphan"
+    )    
 
 
 # ==========================
@@ -162,10 +187,14 @@ class ATSResult(Base):
 
     application_id = Column(
         Integer,
-        ForeignKey("applications.id")
+        ForeignKey("applications.id"),
+        nullable=False,
+        unique=True,
     )
 
-    score = Column(Float)
+    score = Column(Float, nullable=False)
+
+    similarity = Column(Float)
 
     matched_skills = Column(Text)
 
@@ -173,7 +202,12 @@ class ATSResult(Base):
 
     recommendation = Column(Text)
 
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
     application = relationship(
         "Application",
-        back_populates="ats_result"
+        back_populates="ats_result",
     )

@@ -1,14 +1,8 @@
 from app.database.base import Base
 from app.database.connection import engine
 
-# Import models so SQLAlchemy registers them
-from app.database.models import (
-    User,
-    Job,
-    Resume,
-    Application,
-    ATSResult,
-)
+# Import all models so SQLAlchemy registers them
+from app.database import models
 
 
 def create_tables():
