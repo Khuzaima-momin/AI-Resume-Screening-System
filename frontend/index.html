@@ -1,70 +1,202 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<title>ATS Login</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="css/style.css">
+    <title>AI Resume Screening System | Login</title>
 
-<link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/verify-email.css">
 
 </head>
 
 <body>
 
-<div class="auth-box">
+<div class="auth-container">
 
-<h1>Recruiter Login</h1>
+    <!-- Left Panel -->
 
-<form id="loginForm">
+    <div class="auth-left">
 
-<label>Email</label>
+        <div class="brand">
 
-<input
-type="email"
-id="email"
-required>
+            <h1>AI Resume Screening System</h1>
 
-<label>Password</label>
+            <p>
 
-<input
-type="password"
-id="password"
-required>
+                AI-powered resume screening platform for modern recruiters.
+                Analyze resumes, calculate ATS scores, rank candidates and
+                hire faster with intelligent automation.
 
-<button
-class="btn"
-type="submit">
+            </p>
 
-Login
+        </div>
 
-</button>
+        <div class="features">
 
-</form>
+            <div class="feature">
 
-<br>
+                AI Resume Analysis
 
-<p>
+            </div>
 
-Don't have an account?
+            <div class="feature">
 
-<a href="register.html">
+                ATS Score & Candidate Ranking
 
-Register
+            </div>
 
-</a>
+            <div class="feature">
 
-</p>
+                Intelligent Skill Matching
+
+            </div>
+
+            <div class="feature">
+
+                Resume & Candidate Management
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Panel -->
+
+    <div class="auth-right">
+
+        <div class="auth-box">
+
+            <h2>Welcome Back</h2>
+
+            <p class="subtitle">
+
+                Sign in to continue to your recruiter dashboard.
+
+            </p>
+
+            <form id="loginForm">
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <span
+                            id="togglePassword"
+                            class="toggle-password">
+
+                            👁
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Remember Me -->
+
+                <div class="remember-row">
+
+                    <label class="remember-label">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe">
+
+                        <span>
+
+                            Remember Me
+
+                        </span>
+
+                    </label>
+
+                    <a
+                        href="forgot-password.html"
+                        class="forgot-link">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+
+                <button
+                    type="submit"
+                    id="loginBtn"
+                    class="btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                Don't have an account?
+
+                <a href="register.html">
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Toast Notification -->
+
+<div
+id="toast"
+class="toast">
 
 </div>
 
 <script src="js/api.js"></script>
-
 <script src="js/auth.js"></script>
+<script src="js/verify-email.js"></script>
 
 </body>
 

@@ -1,80 +1,255 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
     <meta charset="UTF-8">
 
-    <title>Recruiter Registration</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Recruiter Account</title>
 
     <link rel="stylesheet" href="css/style.css">
+
     <link rel="stylesheet" href="css/auth.css">
 
 </head>
 
 <body>
 
-<div class="auth-box">
+<div class="auth-container">
 
-    <h1>Create Account</h1>
+    <!-- Left Panel -->
 
-    <form id="registerForm">
+    <div class="auth-left">
 
-        <label>Full Name</label>
+        <div class="brand">
 
-        <input
-            type="text"
-            id="full_name"
-            required>
+            <h1>AI Resume Screening System</h1>
 
-        <label>Email</label>
+            <p>
 
-        <input
-            type="email"
-            id="email"
-            required>
+                Create your recruiter account and start
+                hiring smarter with AI-powered resume
+                screening and ATS ranking.
 
-        <label>Password</label>
+            </p>
+
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+
+                🚀 Fast Resume Screening
+
+            </div>
+
+            <div class="feature">
+
+                📊 Automatic ATS Scoring
+
+            </div>
+
+            <div class="feature">
+
+                🤖 AI Skill Matching
+
+            </div>
+
+            <div class="feature">
+
+                👥 Professional Candidate Management
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Panel -->
+
+    <div class="auth-right">
+
+        <div class="auth-box">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+
+                Register your recruiter account
+
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+    <label>Password</label>
+
+    <div class="password-wrapper">
 
         <input
             type="password"
             id="password"
+            placeholder="Create a strong password"
             required>
 
-        <label>Confirm Password</label>
+        <span
+            class="toggle-password"
+            id="togglePassword">
+
+            👁
+
+        </span>
+
+    </div>
+
+    <div class="password-strength">
+
+        <div
+            id="strengthBar"
+            class="strength-bar">
+
+        </div>
+
+    </div>
+
+    <span
+        id="strengthText"
+        class="strength-text">
+
+        Password Strength
+
+    </span>
+
+    <div class="password-rules">
+
+        <div id="ruleLength">
+
+            ✖ Minimum 8 characters
+
+        </div>
+
+        <div id="ruleUpper">
+
+            ✖ One uppercase letter
+
+        </div>
+
+        <div id="ruleLower">
+
+            ✖ One lowercase letter
+
+        </div>
+
+        <div id="ruleNumber">
+
+            ✖ One number
+
+        </div>
+
+        <div id="ruleSpecial">
+
+            ✖ One special character
+
+        </div>
+
+    </div>
+
+</div>
+
+                <div class="form-group">
+
+    <label>Confirm Password</label>
+
+    <div class="password-wrapper">
 
         <input
             type="password"
             id="confirm_password"
+            placeholder="Confirm your password"
             required>
 
-        <button
-            type="submit"
-            class="btn">
+        <span
+            class="toggle-password"
+            id="toggleConfirmPassword">
 
-            Register
+            👁
 
-        </button>
+        </span>
 
-    </form>
+    </div>
 
-    <br>
+    <small
+        id="passwordMatch"
+        class="password-match">
 
-    <p>
+    </small>
 
-        Already have an account?
+</div>
 
-        <a href="index.html">
+                <button
+type="submit"
+class="btn"
+id="registerBtn">
 
-            Login
+Create Account
 
-        </a>
+</button>
 
-    </p>
+            </form>
+
+            <div class="auth-footer">
+
+                Already have an account?
+
+                <a href="index.html">
+
+                    Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div
+id="toast"
+class="toast">
 
 </div>
 
 <script src="js/api.js"></script>
+
 <script src="js/register.js"></script>
 
 </body>

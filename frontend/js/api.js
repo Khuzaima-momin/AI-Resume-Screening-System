@@ -1,45 +1,96 @@
+// ======================================================
+// AI Resume Screening System
+// Professional API Configuration
+// ======================================================
+
+// ==========================
 // Backend URL
+// ==========================
 
 const API_BASE_URL = "http://127.0.0.1:8000/api/v1";
 
 
-// Save JWT
+// ======================================================
+// Save JWT Token
+// ======================================================
 
-function saveToken(token) {
+function saveToken(token, remember = false) {
 
-    localStorage.setItem(
-        "access_token",
-        token
-    );
+    if (remember) {
+
+        localStorage.setItem(
+            "access_token",
+            token
+        );
+
+        sessionStorage.removeItem(
+            "access_token"
+        );
+
+    }
+
+    else {
+
+        sessionStorage.setItem(
+            "access_token",
+            token
+        );
+
+        localStorage.removeItem(
+            "access_token"
+        );
+
+    }
 
 }
 
 
-// Get JWT
+// ======================================================
+// Get JWT Token
+// ======================================================
 
 function getToken() {
 
-    return localStorage.getItem(
-        "access_token"
+    return (
+
+        localStorage.getItem("access_token") ||
+
+        sessionStorage.getItem("access_token")
+
     );
 
 }
 
 
-// Remove JWT
+// ======================================================
+// Check Authentication
+// ======================================================
+
+function isAuthenticated() {
+
+    return getToken() !== null;
+
+}
+
+
+// ======================================================
+// Logout
+// ======================================================
 
 function logout() {
 
-    localStorage.removeItem(
-        "access_token"
-    );
+    localStorage.removeItem("access_token");
 
-    window.location.href = "index.html";
+    sessionStorage.removeItem("access_token");
+
+    window.location.replace("index.html");
 
 }
 
 
-// Common Headers
+// ======================================================
+// Authorization Headers
+// ======================================================
 
 function getHeaders() {
 
@@ -50,5 +101,54 @@ function getHeaders() {
         "Authorization": `Bearer ${getToken()}`
 
     };
+
+}
+
+
+// ======================================================
+// Protect Private Pages
+// ======================================================
+
+function requireAuth() {
+
+    if (!isAuthenticated()) {
+
+        window.location.replace("index.html");
+
+    }
+
+}
+
+
+// ======================================================
+// Redirect Logged In Users
+// ======================================================
+
+function redirectIfLoggedIn() {
+
+    if (isAuthenticated()) {
+
+        window.location.replace("dashboard.html");
+
+    }
+
+}
+
+
+// ======================================================
+// Session Expired
+// ======================================================
+
+function handleUnauthorized(response) {
+
+    if (response.status === 401) {
+
+        logout();
+
+        return true;
+
+    }
+
+    return false;
 
 }

@@ -1,232 +1,295 @@
 import json
-import os
+import logging
 import shutil
 import uuid
+from pathlib import Path
 
-from fastapi import HTTPException
+from fastapi import HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.database.models import (
-    Resume,
-    Job,
     Application,
+    Job,
+    Resume,
 )
 
-from app.utils.pdf_parser import PDFParser
-from app.utils.text_cleaner import TextCleaner
-from app.utils.skill_extractor import SkillExtractor
-from app.utils.resume_info_extractor import ResumeInfoExtractor
-
 from app.ml.embedding_engine import EmbeddingGenerator
+
 from app.services.ats_service import ATSService
 
+from app.utils.pdf_parser import PDFParser
+from app.utils.resume_info_extractor import (
+    ResumeInfoExtractor,
+)
+from app.utils.skill_extractor import SkillExtractor
+from app.utils.text_cleaner import TextCleaner
 
-UPLOAD_FOLDER = "uploads"
 
+# ==========================================================
+# Logging
+# ==========================================================
+
+logger = logging.getLogger(__name__)
+
+
+# ==========================================================
+# Upload Configuration
+# ==========================================================
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+UPLOAD_FOLDER = BASE_DIR / "uploads"
+
+UPLOAD_FOLDER.mkdir(
+    parents=True,
+    exist_ok=True,
+)
+
+ALLOWED_EXTENSIONS = {
+    ".pdf",
+}
+
+MINIMUM_RESUME_TEXT_LENGTH = 100
+
+
+# ==========================================================
+# Resume Service
+# ==========================================================
 
 class ResumeService:
+    """
+    Handles the complete resume processing pipeline.
+
+    Pipeline
+    --------
+    1. Validate uploaded file
+
+    2. Verify recruiter owns the job
+
+    3. Save uploaded PDF
+
+    4. Extract text
+
+    5. Clean text
+
+    6. Extract candidate information
+
+    7. Extract skills
+
+    8. Generate embedding
+
+    9. Store resume
+
+    10. Create application
+
+    11. Execute ATS pipeline
+
+    12. Return complete result
+    """
+
+    # ======================================================
+    # Upload Resume
+    # ======================================================
 
     @staticmethod
     def upload_resume(
         db: Session,
-        file,
+        file: UploadFile,
         job_id: int,
         current_user,
     ):
 
-        # -------------------------
-        # Validate file
-        # -------------------------
+        logger.info(
+            "Resume upload started | recruiter_id=%s | job_id=%s",
+            current_user.id,
+            job_id,
+        )
+
+        # ==================================================
+        # Validate Uploaded File
+        # ==================================================
 
         if file is None:
+
             raise HTTPException(
-                status_code=400,
-                detail="No file uploaded."
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="No file uploaded.",
             )
 
-        if not file.filename.lower().endswith(".pdf"):
+        if not file.filename:
+
             raise HTTPException(
-                status_code=400,
-                detail="Only PDF files are allowed."
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid uploaded file.",
             )
 
-        # -------------------------
-        # Check Job Ownership
-        # -------------------------
+        extension = (
+            Path(file.filename)
+            .suffix
+            .lower()
+        )
+
+        if extension not in ALLOWED_EXTENSIONS:
+
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Only PDF files are supported.",
+            )
+
+        logger.info(
+            "Uploaded file validated successfully."
+        )
+
+        # ==================================================
+        # Verify Job Ownership
+        # ==================================================
 
         job = (
+
             db.query(Job)
+
             .filter(
+
                 Job.id == job_id,
+
                 Job.owner_id == current_user.id,
+
             )
+
             .first()
+
         )
 
-        if not job:
-            raise HTTPException(
-                status_code=404,
-                detail="Job not found or you do not own this job."
+        if job is None:
+
+            logger.warning(
+                "Recruiter attempted to upload "
+                "resume for unauthorized job."
             )
 
-        os.makedirs(
-            UPLOAD_FOLDER,
-            exist_ok=True,
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Job not found or access denied.",
+            )
+
+        logger.info(
+            "Job ownership verified successfully."
         )
+        # ==================================================
+        # Generate Secure File Name
+        # ==================================================
 
         unique_filename = (
-            f"{uuid.uuid4().hex}_{file.filename}"
+            f"{uuid.uuid4().hex}{extension}"
         )
 
-        file_path = os.path.join(
-            UPLOAD_FOLDER,
+        file_path = (
+            UPLOAD_FOLDER / unique_filename
+        )
+
+        logger.info(
+            "Generated unique filename: %s",
             unique_filename,
         )
 
         try:
 
-            # -------------------------
-            # Save PDF
-            # -------------------------
+            # ==============================================
+            # Save Uploaded File
+            # ==============================================
 
-            with open(file_path, "wb") as buffer:
+            with file_path.open("wb") as buffer:
+
                 shutil.copyfileobj(
                     file.file,
                     buffer,
                 )
 
-            # -------------------------
-            # Extract Text
-            # -------------------------
-
-            extracted_text = PDFParser.extract_text(
-                file_path
+            logger.info(
+                "Resume saved successfully: %s",
+                file_path,
             )
 
-            if not extracted_text.strip():
+            # ==============================================
+            # Extract Resume Text
+            # ==============================================
+
+            extracted_text = PDFParser.extract_text(
+                str(file_path)
+            )
+
+            if not extracted_text:
+
                 raise HTTPException(
-                    status_code=400,
-                    detail="No text found inside PDF."
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=(
+                        "Unable to extract text from the uploaded PDF."
+                    ),
                 )
 
-            # -------------------------
-            # Clean Text
-            # -------------------------
+            extracted_text = extracted_text.strip()
+
+            # ==============================================
+            # Validate Extracted Content
+            # ==============================================
+
+            if (
+                len(extracted_text)
+                < MINIMUM_RESUME_TEXT_LENGTH
+            ):
+
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=(
+                        "Resume contains insufficient readable text."
+                    ),
+                )
+
+            logger.info(
+                "PDF text extracted successfully."
+            )
+
+            # ==============================================
+            # Clean Resume Text
+            # ==============================================
 
             cleaned_text = TextCleaner.clean(
                 extracted_text
             )
 
-            # -------------------------
+            logger.info(
+                "Resume text cleaned successfully."
+            )
+
+            # ==============================================
+            # Extract Candidate Information
+            # ==============================================
+
+            candidate_info = (
+                ResumeInfoExtractor.extract(
+                    extracted_text
+                )
+            )
+
+            logger.info(
+                "Candidate information extracted."
+            )
+
+            # ==============================================
             # Extract Skills
-            # -------------------------
+            # ==============================================
 
-            skills = SkillExtractor.extract(
-                cleaned_text
+            extracted_skills = (
+                SkillExtractor.extract(
+                    cleaned_text
+                )
             )
 
-            candidate_info = ResumeInfoExtractor.extract(
-    extracted_text
-)
-
-            # -------------------------
-            # Generate Embedding
-            # -------------------------
-
-            embedding = EmbeddingGenerator.encode(
-                cleaned_text
+            extracted_skills = sorted(
+                set(extracted_skills)
             )
 
-            embedding_json = json.dumps(
-                embedding.tolist()
-            )
-
-            # -------------------------
-            # Save Resume
-            # -------------------------
-
-            resume = Resume(
-
-    candidate_name=candidate_info["candidate_name"],
-
-    email=candidate_info["email"],
-
-    phone=candidate_info["phone"],
-
-    file_name=unique_filename,
-
-    extracted_text=extracted_text,
-
-    cleaned_text=cleaned_text,
-
-    skills=",".join(skills),
-
-    embedding=embedding_json,
-
-)
-
-            db.add(resume)
-            db.commit()
-            db.refresh(resume)
-
-            # -------------------------
-            # Create Application
-            # -------------------------
-
-            application = Application(
-
-                resume_id=resume.id,
-
-                job_id=job.id,
-
-                status="Pending",
-
-            )
-
-            db.add(application)
-            db.commit()
-            db.refresh(application)
-
-            # -------------------------
-            # Run ATS Analysis
-            # -------------------------
-
-            ats_result = ATSService.process_application(
-
-                db=db,
-
-                application=application,
-
-                resume_text=cleaned_text,
-
-                job_description=job.description,
-
-            )
-
-            # -------------------------
-            # Return Response
-            # -------------------------
-
-            return {
-
-                "resume_id": resume.id,
-
-                "application_id": application.id,
-
-                "file_name": resume.file_name,
-
-                "ats_result": ats_result,
-
-            }
-
-        except HTTPException:
-            raise
-
-        except Exception as e:
-
-            db.rollback()
-
-            raise HTTPException(
-                status_code=500,
-                detail=f"Resume processing failed: {str(e)}"
-            )
+            logger.info(
+                "Detected %s skills.",
+                len(extracted_skills),
+            )        

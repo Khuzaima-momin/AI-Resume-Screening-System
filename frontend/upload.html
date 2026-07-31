@@ -3,15 +3,17 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <title>Upload Resume</title>
+<title>Upload Resume</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/upload.css">
 
 </head>
 
@@ -19,85 +21,236 @@
 
 <div class="sidebar">
 
-    <h2>ATS System</h2>
+<h2>ATS System</h2>
 
-    <a href="dashboard.html">🏠 Dashboard</a>
+<a href="dashboard.html">
 
-    <a href="jobs.html">💼 Jobs</a>
+🏠 Dashboard
 
-    <a href="upload.html" class="active">📄 Upload Resume</a>
+</a>
 
-    <a href="candidates.html">👥 Candidates</a>
+<a href="jobs.html">
 
-    <a href="#" id="logoutBtn">🚪 Logout</a>
+💼 Jobs
+
+</a>
+
+<a href="upload.html" class="active">
+
+📄 Upload Resume
+
+</a>
+
+<a href="candidates.html">
+
+👥 Candidates
+
+</a>
+
+<a href="#"
+id="logoutBtn">
+
+🚪 Logout
+
+</a>
 
 </div>
 
 <div class="main">
 
-    <div class="topbar">
+<div class="topbar">
 
-        <h1>Upload Resume</h1>
+<div>
 
-    </div>
+<h1>Resume Screening</h1>
 
-    <div class="card">
+<p class="page-subtitle">
 
-        <h2>Resume Submission</h2>
+Upload resumes and instantly receive ATS analysis.
 
-        <form id="uploadForm">
+</p>
 
-            <div class="form-group">
+</div>
 
-                <label>Select Job</label>
+</div>
 
-                <select id="jobSelect" required>
+<div class="upload-layout">
 
-                    <option value="">Loading Jobs...</option>
+<!-- Upload Form -->
 
-                </select>
+<div class="card upload-card">
 
-            </div>
+<h2>
 
-            <div class="form-group">
+Upload Candidate Resume
 
-                <label>Select Resume (PDF)</label>
+</h2>
 
-                <input
-                    type="file"
-                    id="resumeFile"
-                    accept=".pdf"
-                    required>
+<form id="uploadForm">
 
-            </div>
+<div class="form-group">
 
-            <button
-                class="btn"
-                type="submit">
+<label>
 
-                Upload Resume
+Select Job Position
 
-            </button>
+</label>
 
-        </form>
+<select
+id="jobSelect"
+required>
 
-    </div>
+<option value="">
 
-    <div
-        class="card"
-        id="resultCard"
-        style="display:none;">
+Loading Jobs...
 
-        <h2>ATS Result</h2>
+</option>
 
-        <div id="atsResult"></div>
+</select>
 
-    </div>
+</div>
+
+<div class="form-group">
+
+<label>
+
+Resume (PDF)
+
+</label>
+
+<div
+class="upload-box"
+id="uploadBox">
+
+<div class="upload-icon">
+
+📄
+
+</div>
+
+<h3>
+
+Drag & Drop Resume
+
+</h3>
+
+<p>
+
+or click below to browse
+
+</p>
+
+<input
+
+type="file"
+
+id="resumeFile"
+
+accept=".pdf"
+
+required
+
+>
+
+<div
+id="selectedFile"
+class="selected-file">
+
+No file selected
+
+</div>
+
+</div>
+
+</div>
+
+<button
+
+type="submit"
+
+class="btn upload-btn">
+
+🚀 Analyze Resume
+
+</button>
+
+</form>
+
+</div>
+
+<!-- Upload Tips -->
+
+<div class="card upload-info">
+
+<h2>
+
+Tips
+
+</h2>
+
+<ul>
+
+<li>
+
+Only PDF resumes are accepted.
+
+</li>
+
+<li>
+
+Candidate information is extracted automatically.
+
+</li>
+
+<li>
+
+ATS Score is generated instantly.
+
+</li>
+
+<li>
+
+Matched and missing skills are highlighted.
+
+</li>
+
+<li>
+
+Recruiters can review candidates immediately.
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Result -->
+
+<div
+
+class="card"
+
+id="resultCard"
+
+style="display:none;">
+
+<h2>
+
+ATS Analysis Result
+
+</h2>
+
+<div id="atsResult">
+
+</div>
+
+</div>
 
 </div>
 
 <script src="js/api.js"></script>
-
 <script src="js/upload.js"></script>
 
 </body>

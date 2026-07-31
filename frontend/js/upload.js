@@ -1,6 +1,6 @@
-// =========================
+// ======================================================
 // Authentication
-// =========================
+// ======================================================
 
 if (!getToken()) {
 
@@ -8,18 +8,48 @@ if (!getToken()) {
 
 }
 
-document.getElementById(
-    "logoutBtn"
-).onclick = logout;
+document.getElementById("logoutBtn").onclick = logout;
 
 
-// =========================
-// Load Recruiter's Jobs
-// =========================
+// ======================================================
+// Show Selected File
+// ======================================================
 
-async function loadJobs() {
+document
+.getElementById("resumeFile")
+.addEventListener(
 
-    try {
+"change",
+
+function(){
+
+    const selectedFile =
+        document.getElementById("selectedFile");
+
+    if(this.files.length){
+
+        selectedFile.innerHTML =
+            "✅ " + this.files[0].name;
+
+    }
+
+    else{
+
+        selectedFile.innerHTML =
+            "No file selected";
+
+    }
+
+});
+
+
+// ======================================================
+// Load Jobs
+// ======================================================
+
+async function loadJobs(){
+
+    try{
 
         const response = await fetch(
 
@@ -27,10 +57,10 @@ async function loadJobs() {
 
             {
 
-                headers: {
+                headers:{
 
                     Authorization:
-                        `Bearer ${getToken()}`
+                    `Bearer ${getToken()}`
 
                 }
 
@@ -38,7 +68,7 @@ async function loadJobs() {
 
         );
 
-        if (response.status === 401) {
+        if(response.status===401){
 
             logout();
 
@@ -46,42 +76,49 @@ async function loadJobs() {
 
         }
 
-        const jobs = await response.json();
+        if(!response.ok){
 
-        const select = document.getElementById(
-            "jobSelect"
-        );
+            throw new Error("Unable to load jobs.");
+
+        }
+
+        const jobs =
+            await response.json();
+
+        const select =
+            document.getElementById("jobSelect");
 
         select.innerHTML = "";
 
-        if (jobs.length === 0) {
+        if(jobs.length===0){
 
             select.innerHTML =
-                `<option value="">No Jobs Found</option>`;
+
+            `<option value="">No Jobs Found</option>`;
 
             return;
 
         }
 
-        jobs.forEach(job => {
+        jobs.forEach(job=>{
 
             select.innerHTML += `
 
-            <option value="${job.id}">
+<option value="${job.id}">
 
-                ${job.title}
+${job.title}
 
-            </option>
+</option>
 
-            `;
+`;
 
         });
 
     }
 
-    catch (error) {
+    catch(error){
 
-        console.log(error);
+        console.error(error);
 
         alert("Unable to load jobs.");
 
@@ -90,57 +127,63 @@ async function loadJobs() {
 }
 
 
-// =========================
+// ======================================================
 // Upload Resume
-// =========================
+// ======================================================
 
-document.getElementById(
+document
 
-    "uploadForm"
+.getElementById("uploadForm")
 
-).addEventListener(
+.addEventListener(
 
-    "submit",
+"submit",
 
-    async function(e){
+async function(e){
 
-        e.preventDefault();
+    e.preventDefault();
 
-        const jobId = document.getElementById(
-            "jobSelect"
-        ).value;
+    const jobId =
+        document.getElementById("jobSelect").value;
 
-        const file = document.getElementById(
-            "resumeFile"
-        ).files[0];
+    const file =
+        document.getElementById("resumeFile").files[0];
 
-        if(!file){
+    if(!file){
 
-            alert("Please choose a PDF.");
+        alert("Please select a PDF file.");
 
-            return;
+        return;
 
-        }
+    }
 
-        const formData = new FormData();
+    const formData = new FormData();
 
-        formData.append(
-            "job_id",
-            jobId
-        );
+    formData.append(
 
-        formData.append(
-            "file",
-            file
-        );
+        "job_id",
 
-        const button = document.querySelector(".btn");
+        jobId
 
-        button.disabled = true;
+    );
 
-        button.innerText = "Uploading...";
+    formData.append(
 
-        try{
+        "file",
+
+        file
+
+    );
+
+    const button =
+        document.querySelector(".upload-btn");
+
+    button.disabled = true;
+
+    button.innerHTML =
+        "Uploading...";
+
+            try{
 
             const response = await fetch(
 
@@ -175,11 +218,11 @@ document.getElementById(
 
             if(!response.ok){
 
-                alert(data.detail);
+                alert(data.detail || "Upload failed.");
 
-                button.disabled=false;
+                button.disabled = false;
 
-                button.innerText="Upload Resume";
+                button.innerHTML = "🚀 Analyze Resume";
 
                 return;
 
@@ -187,9 +230,19 @@ document.getElementById(
 
             showATSResult(data);
 
-            button.disabled=false;
+            button.disabled = false;
 
-            button.innerText="Upload Resume";
+            button.innerHTML = "🚀 Analyze Resume";
+
+            document.getElementById(
+
+                "resultCard"
+
+            ).scrollIntoView({
+
+                behavior:"smooth"
+
+            });
 
         }
 
@@ -199,9 +252,9 @@ document.getElementById(
 
             alert("Upload failed.");
 
-            button.disabled=false;
+            button.disabled = false;
 
-            button.innerText="Upload Resume";
+            button.innerHTML = "🚀 Analyze Resume";
 
         }
 
@@ -210,95 +263,165 @@ document.getElementById(
 );
 
 
-// =========================
-// Display ATS Result
-// =========================
+// ======================================================
+// ATS Result
+// ======================================================
 
 function showATSResult(data){
 
-    const ats=data.ats_result;
+    const ats = data.ats_result;
 
-    let color="red";
+    let scoreClass = "score-red";
 
-    if(ats.ats_score>=80){
+    let badgeClass = "badge-red";
 
-        color="green";
+    let progressClass = "progress-red";
+
+    if(ats.ats_score >= 80){
+
+        scoreClass = "score-green";
+
+        badgeClass = "badge-green";
+
+        progressClass = "progress-green";
 
     }
 
-    else if(ats.ats_score>=60){
+    else if(ats.ats_score >= 60){
 
-        color="orange";
+        scoreClass = "score-orange";
+
+        badgeClass = "badge-orange";
+
+        progressClass = "progress-orange";
 
     }
 
-    document.getElementById("resultCard").style.display="block";
+    document.getElementById(
 
-    document.getElementById("atsResult").innerHTML=
+        "resultCard"
 
-`
+    ).style.display = "block";
+
+    document.getElementById(
+
+        "atsResult"
+
+    ).innerHTML = `
 
 <div class="ats-card">
 
-<div class="score-circle ${color}">
+<div class="score-circle ${scoreClass}">
 
-${ats.ats_score}%
+${ats.ats_score.toFixed(1)}%
 
 </div>
 
-<h2 style="text-align:center;margin-top:20px;">
+<div class="score-label">
 
 ATS SCORE
 
-</h2>
+</div>
 
-<p style="text-align:center;">
+<div class="progress">
+
+<div
+
+class="progress-bar ${progressClass}"
+
+style="width:${ats.ats_score}%">
+
+</div>
+
+</div>
+
+<div class="stat-grid">
+
+<div class="stat-card">
+
+<div class="stat-title">
 
 Similarity
 
-<b>
+</div>
+
+<div class="stat-value">
 
 ${ats.similarity.toFixed(1)}%
 
-</b>
-
-</p>
-
-<div class="section-title">
-
-Matched Skills
+</div>
 
 </div>
 
-${ats.matched_skills.map(
+<div class="stat-card">
 
-skill=>`<span class="skill-chip">${skill}</span>`
-
-).join("")}
-
-<div class="section-title">
-
-Missing Skills
-
-</div>
-
-${ats.missing_skills.map(
-
-skill=>`<span class="skill-chip missing-chip">${skill}</span>`
-
-).join("")}
-
-<div class="section-title">
+<div class="stat-title">
 
 Recommendation
 
 </div>
 
-<p>
+<div class="badge ${badgeClass}">
 
 ${ats.recommendation}
 
-</p>
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<h3>
+
+✅ Matched Skills
+
+</h3>
+
+<div class="skill-list">
+
+${ats.matched_skills.map(
+
+skill=>`
+
+<span class="skill-chip">
+
+${skill}
+
+</span>
+
+`
+
+).join("")}
+
+</div>
+
+<hr>
+
+<h3>
+
+❌ Missing Skills
+
+</h3>
+
+<div class="skill-list">
+
+${ats.missing_skills.map(
+
+skill=>`
+
+<span class="skill-chip missing-chip">
+
+${skill}
+
+</span>
+
+`
+
+).join("")}
+
+</div>
 
 </div>
 
@@ -306,9 +429,9 @@ ${ats.recommendation}
 
 }
 
-// =========================
-// Initialize Page
-// =========================
 
-loadJobs();
+// ======================================================
+// Start
+// ======================================================
 
+loadJobs();    

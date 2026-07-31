@@ -3,84 +3,126 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>Candidate Details</title>
+    <title>Candidate Details</title>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/dashboard.css">
-<link rel="stylesheet" href="css/ats.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="stylesheet" href="css/ats.css">
+
+    <link rel="stylesheet" href="css/candidate-details.css">
 
 </head>
 
 <body>
 
+<!-- ========================= -->
+<!-- Sidebar -->
+<!-- ========================= -->
+
 <div class="sidebar">
 
-<h2>ATS System</h2>
+    <h2>ATS System</h2>
 
-<a href="dashboard.html">🏠 Dashboard</a>
+    <a href="dashboard.html">
+        🏠 Dashboard
+    </a>
 
-<a href="jobs.html">💼 Jobs</a>
+    <a href="jobs.html">
+        💼 Jobs
+    </a>
 
-<a href="upload.html">📄 Upload Resume</a>
+    <a href="upload.html">
+        📄 Upload Resume
+    </a>
 
-<a href="candidates.html" class="active">
+    <a href="candidates.html"
+       class="active">
 
-👥 Candidates
+        👥 Candidates
 
-</a>
+    </a>
 
-<a href="#" id="logoutBtn">
+    <a href="#"
+       id="logoutBtn">
 
-🚪 Logout
+        🚪 Logout
 
-</a>
+    </a>
 
 </div>
+
+<!-- ========================= -->
+<!-- Main -->
+<!-- ========================= -->
 
 <div class="main">
 
-<div class="topbar">
+    <div class="topbar">
 
-<h1>Candidate Details</h1>
+        <div>
 
-</div>
+            <h1>Candidate Details</h1>
 
-<div id="candidateCard"></div>
+            <p style="color:#64748b;margin-top:5px;">
 
-<div class="card">
+                Complete ATS analysis of this applicant
 
-<h2>📄 Resume Preview</h2>
+            </p>
 
-<div
-id="resumePreview"
-class="resume-preview">
+        </div>
 
-</div>
+    </div>
 
-<button
-id="toggleResume"
-class="btn">
+    <!-- ATS Score Card -->
 
-Read More
+    <div id="candidateCard">
 
-</button>
+    </div>
 
-<br><br>
+    <!-- Resume -->
 
-<button
-id="downloadResume"
-class="btn">
+    <div class="resume-card">
 
-⬇ Download Original Resume
+        <h2>
 
-</button>
+            📄 Resume Preview
 
-</div>
+        </h2>
+
+        <div
+            id="resumePreview"
+            class="resume-preview">
+
+        </div>
+
+        <div class="resume-actions">
+
+            <button
+                id="toggleResume"
+                class="btn">
+
+                Read More
+
+            </button>
+
+            <button
+                id="downloadResume"
+                class="btn">
+
+                ⬇ Download Original Resume
+
+            </button>
+
+        </div>
+
+    </div>
 
 </div>
 

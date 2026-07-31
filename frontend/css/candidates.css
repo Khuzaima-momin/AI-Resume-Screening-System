@@ -382,3 +382,187 @@ grid-template-columns:1fr;
 }
 
 }
+
+/* ==========================================================
+   Additional Professional Candidate Styles
+========================================================== */
+
+/* Page Subtitle */
+
+.page-subtitle{
+
+    color:#64748b;
+
+    margin-top:6px;
+
+    font-size:15px;
+
+}
+
+/* Statistics Card Layout */
+
+.stat-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.stat-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    background:#eff6ff;
+
+}
+
+.stat-icon.excellent{
+
+    background:#dcfce7;
+
+}
+
+.stat-icon.average{
+
+    background:#fef3c7;
+
+}
+
+.stat-icon.review{
+
+    background:#fee2e2;
+
+}
+
+.stat-title{
+
+    font-size:14px;
+
+    color:#64748b;
+
+    margin-bottom:6px;
+
+}
+
+.stat-number{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#1e293b;
+
+}
+
+/* Search */
+
+.search-group{
+
+    flex:1;
+
+}
+
+.search-input{
+
+    width:100%;
+
+}
+
+/* Filters */
+
+.filter-group{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+/* Table */
+
+.table-responsive{
+
+    overflow-x:auto;
+
+}
+
+#candidateTable{
+
+    min-width:1000px;
+
+}
+
+/* Better Action Buttons */
+
+.action-buttons{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+.action-buttons .btn{
+
+    padding:8px 15px;
+
+}
+
+/* Better Hover */
+
+#candidateTable tbody tr{
+
+    transition:.25s;
+
+}
+
+#candidateTable tbody tr:hover{
+
+    transform:scale(1.01);
+
+    background:#f8fafc;
+
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.filter-group{
+
+    width:100%;
+
+    flex-direction:column;
+
+}
+
+.filter-group select{
+
+    width:100%;
+
+}
+
+.search-group{
+
+    width:100%;
+
+}
+
+}

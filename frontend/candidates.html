@@ -1,151 +1,232 @@
-<div class="main">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Management</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dashboard Layout -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- Candidate Page -->
+    <link rel="stylesheet" href="css/candidates.css">
+
+</head>
+
+<body>
 
     <!-- ========================= -->
-    <!-- Top Bar -->
+    <!-- Sidebar -->
     <!-- ========================= -->
 
-    <div class="topbar">
+    <div class="sidebar">
 
-        <div>
+        <h2>ATS System</h2>
 
-            <h1>Candidate Management</h1>
+        <a href="dashboard.html">🏠 Dashboard</a>
 
-            <p style="color:#666;margin-top:5px;">
-                Manage, search and evaluate all applicants
-            </p>
+        <a href="jobs.html">💼 Jobs</a>
+
+        <a href="upload.html">📄 Upload Resume</a>
+
+        <a href="candidates.html" class="active">👥 Candidates</a>
+
+        <a href="#" id="logoutBtn">🚪 Logout</a>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Main Content -->
+    <!-- ========================= -->
+
+    <div class="main">
+
+        <!-- Page Header -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Candidate Management</h1>
+
+                <p class="page-subtitle">
+
+                    Search, filter and manage all applicants in one place.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">👥</div>
+
+                <div>
+
+                    <div class="stat-title">Total Candidates</div>
+
+                    <div id="totalCandidates" class="stat-number">0</div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon excellent">🟢</div>
+
+                <div>
+
+                    <div class="stat-title">Excellent (80+)</div>
+
+                    <div id="excellentCount" class="stat-number">0</div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon average">🟠</div>
+
+                <div>
+
+                    <div class="stat-title">Average</div>
+
+                    <div id="averageCount" class="stat-number">0</div>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon review">🔴</div>
+
+                <div>
+
+                    <div class="stat-title">Needs Review</div>
+
+                    <div id="reviewCount" class="stat-number">0</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Candidate Table -->
+
+        <div class="card">
+
+            <div class="table-header">
+
+                <div class="search-group">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="🔍 Search candidate, email or job..."
+                    >
+
+                </div>
+
+                <div class="filter-group">
+
+                    <select id="jobFilter">
+
+                        <option value="">All Jobs</option>
+
+                    </select>
+
+                    <select id="recommendationFilter">
+
+                        <option value="">Recommendation</option>
+
+                        <option value="hire">Hire</option>
+
+                        <option value="interview">Interview</option>
+
+                        <option value="consider">Consider</option>
+
+                        <option value="reject">Reject</option>
+
+                    </select>
+
+                    <select id="scoreFilter">
+
+                        <option value="">ATS Score</option>
+
+                        <option value="80">80+ Excellent</option>
+
+                        <option value="60">60-79 Average</option>
+
+                        <option value="0">Below 60</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table id="candidateTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Candidate</th>
+
+                            <th>Email</th>
+
+                            <th>Job Title</th>
+
+                            <th>ATS Score</th>
+
+                            <th>Recommendation</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
     </div>
 
-    <!-- ========================= -->
-    <!-- Statistics -->
-    <!-- ========================= -->
+    <!-- JavaScript -->
 
-    <div class="stats-grid">
+    <script src="js/api.js"></script>
 
-        <div class="stat-card">
+    <script src="js/candidates.js"></script>
 
-            <h3>👥 Total Candidates</h3>
+</body>
 
-            <h1 id="totalCandidates">0</h1>
-
-        </div>
-
-        <div class="stat-card">
-
-            <h3>🟢 Excellent (80+)</h3>
-
-            <h1 id="excellentCount">0</h1>
-
-        </div>
-
-        <div class="stat-card">
-
-            <h3>🟠 Average (60-79)</h3>
-
-            <h1 id="averageCount">0</h1>
-
-        </div>
-
-        <div class="stat-card">
-
-            <h3>🔴 Needs Review</h3>
-
-            <h1 id="reviewCount">0</h1>
-
-        </div>
-
-    </div>
-
-    <!-- ========================= -->
-    <!-- Candidate Table Card -->
-    <!-- ========================= -->
-
-    <div class="card">
-
-        <!-- Search & Filters -->
-
-        <div class="table-header">
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="🔍 Search candidate by name, email or job..."
-            >
-
-            <select id="jobFilter">
-
-                <option value="">📁 All Jobs</option>
-
-            </select>
-
-            <select id="recommendationFilter">
-
-                <option value="">🤖 Recommendation</option>
-
-                <option value="hire">Hire</option>
-
-                <option value="interview">Interview</option>
-
-                <option value="consider">Consider</option>
-
-                <option value="reject">Reject</option>
-
-            </select>
-
-            <select id="scoreFilter">
-
-                <option value="">📊 ATS Score</option>
-
-                <option value="80">80+ Excellent</option>
-
-                <option value="60">60-79 Average</option>
-
-                <option value="0">Below 60</option>
-
-            </select>
-
-        </div>
-
-        <hr style="margin:20px 0;">
-
-        <!-- Table -->
-
-        <div style="overflow-x:auto;">
-
-            <table id="candidateTable">
-
-                <thead>
-
-                    <tr>
-
-                        <th width="70">Rank</th>
-
-                        <th>Candidate</th>
-
-                        <th>Email</th>
-
-                        <th>Job Title</th>
-
-                        <th width="120">ATS Score</th>
-
-                        <th width="170">Recommendation</th>
-
-                        <th width="180">Actions</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-</div>
+</html>

@@ -3,7 +3,9 @@
 // =========================
 
 if (!getToken()) {
+
     window.location.replace("index.html");
+
 }
 
 document.getElementById("logoutBtn").onclick = logout;
@@ -19,17 +21,27 @@ async function loadCandidates() {
     try {
 
         const response = await fetch(
+
             `${API_BASE_URL}/candidates`,
+
             {
+
                 headers: {
+
                     Authorization: `Bearer ${getToken()}`
+
                 }
+
             }
+
         );
 
         if (response.status === 401) {
+
             logout();
+
             return;
+
         }
 
         allCandidates = await response.json();
@@ -42,7 +54,7 @@ async function loadCandidates() {
 
     catch (error) {
 
-        console.log(error);
+        console.error(error);
 
         alert("Unable to load candidates.");
 
@@ -57,6 +69,8 @@ async function loadCandidates() {
 function populateJobFilter() {
 
     const select = document.getElementById("jobFilter");
+
+    select.innerHTML = `<option value="">All Jobs</option>`;
 
     const jobs = [...new Set(allCandidates.map(c => c.job_title))];
 
@@ -78,19 +92,21 @@ function populateJobFilter() {
 // Statistics
 // =========================
 
-function updateStatistics(candidates){
+function updateStatistics(candidates) {
 
-    document.getElementById("totalCandidates").innerText =
+    document.getElementById("totalCandidates").textContent =
         candidates.length;
 
-    document.getElementById("excellentCount").innerText =
-        candidates.filter(c=>c.ats_score>=80).length;
+    document.getElementById("excellentCount").textContent =
+        candidates.filter(c => c.ats_score >= 80).length;
 
-    document.getElementById("averageCount").innerText =
-        candidates.filter(c=>c.ats_score>=60 && c.ats_score<80).length;
+    document.getElementById("averageCount").textContent =
+        candidates.filter(
+            c => c.ats_score >= 60 && c.ats_score < 80
+        ).length;
 
-    document.getElementById("reviewCount").innerText =
-        candidates.filter(c=>c.ats_score<60).length;
+    document.getElementById("reviewCount").textContent =
+        candidates.filter(c => c.ats_score < 60).length;
 
 }
 
@@ -98,122 +114,153 @@ function updateStatistics(candidates){
 // Render Table
 // =========================
 
-function renderTable(candidates){
+function renderTable(candidates) {
 
-    const tbody =
-        document.querySelector("#candidateTable tbody");
+    const tbody = document.querySelector(
+        "#candidateTable tbody"
+    );
 
     tbody.innerHTML = "";
 
-    if(candidates.length===0){
+    if (candidates.length === 0) {
 
-        tbody.innerHTML=`
-
-        <tr>
-
-            <td colspan="7" style="text-align:center">
-
-                No Candidates Found
-
-            </td>
-
-        </tr>
-
-        `;
-
-        return;
-
-    }
-
-    candidates.forEach(candidate=>{
-
-        let atsBadge="badge-red";
-
-        if(candidate.ats_score>=80){
-
-            atsBadge="badge-green";
-
-        }
-
-        else if(candidate.ats_score>=60){
-
-            atsBadge="badge-orange";
-
-        }
-
-        let recommendation="recommend-review";
-
-        const text =
-            candidate.recommendation.toLowerCase();
-
-        if(text.includes("hire")){
-
-            recommendation="recommend-good";
-
-        }
-
-        else if(text.includes("reject")){
-
-            recommendation="recommend-reject";
-
-        }
-
-        tbody.innerHTML += `
+        tbody.innerHTML = `
 
 <tr>
 
-<td>${candidate.rank}</td>
+<td colspan="7" class="empty-table">
 
-<td>${candidate.candidate_name || "-"}</td>
-
-<td>${candidate.email || "-"}</td>
-
-<td>${candidate.job_title}</td>
-
-<td>
-
-<span class="${atsBadge}">
-
-${candidate.ats_score.toFixed(1)}%
-
-</span>
-
-</td>
-
-<td>
-
-<span class="${recommendation}">
-
-${candidate.recommendation}
-
-</span>
-
-</td>
-
-<td>
-
-<button
-class="btn"
-onclick="viewCandidate(${candidate.resume_id})">
-
-View
-
-</button>
-
-<button
-class="btn"
-style="margin-left:8px"
-onclick="downloadResume(${candidate.resume_id})">
-
-PDF
-
-</button>
+No Candidates Found
 
 </td>
 
 </tr>
 
 `;
+
+        return;
+
+    }
+
+    candidates.forEach(candidate => {
+
+        let atsBadge = "badge-red";
+
+        if (candidate.ats_score >= 80) {
+
+            atsBadge = "badge-green";
+
+        }
+
+        else if (candidate.ats_score >= 60) {
+
+            atsBadge = "badge-orange";
+
+        }
+
+        let recommendationClass = "recommend-review";
+
+        const recommendation =
+            candidate.recommendation.toLowerCase();
+
+        if (recommendation.includes("hire")) {
+
+            recommendationClass = "recommend-good";
+
+        }
+
+        else if (recommendation.includes("reject")) {
+
+            recommendationClass = "recommend-reject";
+
+        }
+
+        tbody.innerHTML += `
+                <tr>
+
+            <td>
+
+                <div class="rank-circle">
+
+                    ${candidate.rank}
+
+                </div>
+
+            </td>
+
+            <td>
+
+                <div class="candidate-name">
+
+                    ${candidate.candidate_name || "Unknown Candidate"}
+
+                </div>
+
+            </td>
+
+            <td>
+
+                <div class="candidate-email">
+
+                    ${candidate.email || "-"}
+
+                </div>
+
+            </td>
+
+            <td>
+
+                ${candidate.job_title}
+
+            </td>
+
+            <td>
+
+                <span class="${atsBadge}">
+
+                    ${candidate.ats_score.toFixed(1)}%
+
+                </span>
+
+            </td>
+
+            <td>
+
+                <span class="${recommendationClass}">
+
+                    ${candidate.recommendation}
+
+                </span>
+
+            </td>
+
+            <td>
+
+                <div class="action-buttons">
+
+                    <button
+                    class="btn"
+                    onclick="viewCandidate(${candidate.resume_id})">
+
+                        View
+
+                    </button>
+
+                    <button
+                    class="btn"
+                    onclick="downloadResume(${candidate.resume_id})">
+
+                        PDF
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        `;
 
     });
 
@@ -223,7 +270,7 @@ PDF
 // Apply Filters
 // =========================
 
-function applyFilters(){
+function applyFilters() {
 
     const keyword = document
         .getElementById("searchInput")
@@ -239,9 +286,9 @@ function applyFilters(){
     const selectedScore =
         document.getElementById("scoreFilter").value;
 
-    let filtered = allCandidates.filter(candidate=>{
+    const filtered = allCandidates.filter(candidate => {
 
-        let matchSearch =
+        const matchSearch =
 
             (candidate.candidate_name || "")
             .toLowerCase()
@@ -259,12 +306,16 @@ function applyFilters(){
             .toLowerCase()
             .includes(keyword);
 
-        let matchJob =
+        const matchJob =
+
             !selectedJob ||
+
             candidate.job_title === selectedJob;
 
-        let matchRecommendation =
+        const matchRecommendation =
+
             !selectedRecommendation ||
+
             candidate.recommendation
             .toLowerCase()
             .includes(selectedRecommendation);
@@ -319,19 +370,19 @@ function applyFilters(){
 
 document
 .getElementById("searchInput")
-.addEventListener("keyup",applyFilters);
+.addEventListener("keyup", applyFilters);
 
 document
 .getElementById("jobFilter")
-.addEventListener("change",applyFilters);
+.addEventListener("change", applyFilters);
 
 document
 .getElementById("recommendationFilter")
-.addEventListener("change",applyFilters);
+.addEventListener("change", applyFilters);
 
 document
 .getElementById("scoreFilter")
-.addEventListener("change",applyFilters);
+.addEventListener("change", applyFilters);
 
 // =========================
 // View Candidate
@@ -350,8 +401,62 @@ function viewCandidate(resumeId){
 
 function downloadResume(resumeId){
 
-    window.location.href =
-        `candidate-details.html?id=${resumeId}`;
+    fetch(
+
+        `${API_BASE_URL}/candidates/${resumeId}/download`,
+
+        {
+
+            headers:{
+
+                Authorization:
+                `Bearer ${getToken()}`
+
+            }
+
+        }
+
+    )
+
+    .then(response=>{
+
+        if(!response.ok){
+
+            throw new Error();
+
+        }
+
+        return response.blob();
+
+    })
+
+    .then(blob=>{
+
+        const url =
+            window.URL.createObjectURL(blob);
+
+        const a =
+            document.createElement("a");
+
+        a.href = url;
+
+        a.download = "resume.pdf";
+
+        document.body.appendChild(a);
+
+        a.click();
+
+        a.remove();
+
+        window.URL.revokeObjectURL(url);
+
+    })
+
+    .catch(()=>{
+
+        alert("Unable to download resume.");
+
+    });
 
 }
 
